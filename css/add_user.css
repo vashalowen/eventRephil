@@ -1,0 +1,124 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff4d4d, #007f00);
+  color: #333;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Frosted card look */
+.form-card {
+  background: rgba(255,255,255,0.95);
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  color: #d62828;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-top: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+input[type="text"],
+input[type="file"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 5px;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 6px #28a745;
+}
+
+button.btn {
+  margin-top: 18px;
+  background: #198754;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button.btn:hover {
+  background: #157347;
+  transform: scale(1.02);
+}
+
+.or {
+  margin: 10px 0;
+  color: #888;
+  font-style: italic;
+}
+
+.back-link {
+  display: block;
+  margin-top: 15px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Snowflakes animation */
+.snowflakes {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.snowflake {
+  color: #fff;
+  font-size: 1.5em;
+  position: absolute;
+  top: -10px;
+  animation: snow 10s linear infinite;
+}
+@keyframes snow {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+.snowflake:nth-child(odd) { animation-duration: 12s; font-size: 1.2em; }
+.snowflake:nth-child(even) { animation-duration: 9s; font-size: 1.8em; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

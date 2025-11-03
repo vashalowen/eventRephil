@@ -1,0 +1,481 @@
+/* ==== GLOBAL STYLES ==== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #222;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* Deep violet + gold gradient */
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 214, 120, 0.45) 0%,
+    rgba(180, 80, 180, 0.95) 35%,
+    rgba(100, 45, 140, 1) 60%,
+    rgba(40, 20, 70, 1) 100%
+  );
+
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* Subtle golden glow overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 200, 100, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at 50% 60%, rgba(255, 255, 180, 0.1) 0%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Center wrapper */
+.verify-wrapper {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 95%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ==== HEADER ==== */
+.logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.header {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==== CARD STYLES ==== */
+/* ==== CARD FIX ==== */
+.card {
+  position: relative;
+  padding: 30px 25px;
+  border-radius: 20px;
+  width: 360px;
+  max-width: 90%;
+  margin: 25px auto;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* vivid poster background */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../images/kverse.png') center 30% / cover no-repeat;
+  filter: brightness(1.05) blur(1.2px);
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* subtle white veil */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+
+.card > * { position: relative; z-index: 3; }
+
+/* ==== PHOTO FIX ==== */
+.photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  margin: 10px auto 12px auto;
+  background-color: #f8f8f8;
+}
+
+/* ==== TEXT AREA ==== */
+h2 {
+  margin: 5px 0 10px 0;
+  color: #111;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+p {
+  color: #333;
+  font-size: 0.95rem;
+  margin: 3px 0;
+}
+
+p strong {
+  color: #111;
+}
+
+/* ==== QR AREA ==== */
+.qr-wrapper {
+  width: 180px;
+  height: 180px;
+  margin: 14px auto 10px auto;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+#qrcode {
+  width: 160px !important;
+  height: 160px !important;
+}
+
+/* ==== SUCCESS BAR ==== */
+.status {
+  background: rgba(220,255,225,0.95);
+  border-radius: 8px;
+  color: #0b8e35;
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 480px) {
+  .card {
+    width: 88%;
+    padding: 20px;
+  }
+  .photo {
+    width: 95px;
+    height: 95px;
+  }
+  .qr-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+  #qrcode {
+    width: 135px !important;
+    height: 135px !important;
+  }
+}
+
+
+.invalid-text {
+  color: #ef4444;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: inline-block;
+  font-size: 0.95em;
+  margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ==== QR CODE AREA ==== */
+.qr-wrapper {
+  position: relative;
+  margin: 20px auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+
+#qrcode canvas {
+  width: 240px !important;
+  height: 240px !important;
+}
+
+/* ==== LINKS ==== */
+.verify-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.verify-link:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #9d5cf6, #f266ae);
+}
+
+.back-link {
+  margin-top: 25px;
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.back-link:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ==== ICONS ==== */
+.checkmark, .xmark {
+  font-size: 70px;
+  animation: popIn 0.6s ease;
+}
+
+/* ==== ANIMATIONS ==== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 20px;
+    width: 92%;
+  }
+
+  .photo {
+    width: 120px;
+    height: 120px;
+  }
+
+  #qrcode canvas {
+    width: 270px !important;
+    height: 270px !important;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .status {
+    font-size: 0.95rem;
+  }
+
+  .header h3 {
+    font-size: 1.2rem;
+  }
+
+  .verify-link {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  #qrcode canvas {
+    width: 300px !important;
+    height: 300px !important;
+  }
+}
+
+
+/* ADMIN */
+
+/* Modal background */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 999;
+  padding-top: 120px; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* Modal content box */
+.modal-content {
+  background: #fff;
+  margin: auto;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  animation: fadeInModal 0.4s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Close button */
+.close {
+  color: #888;
+  float: right;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close:hover {
+  color: #000;
+}
+
+/* Input & button inside modal */
+#adminPass {
+  width: 80%;
+  padding: 10px;
+  margin-top: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.verify-btn {
+  margin-top: 15px;
+  background: linear-gradient(90deg, #007bff, #00b4d8);
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.verify-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #0056b3, #0096c7);
+}
+
+/* Error message */
+.error-msg {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+
+/* Label  */
+
+/* ==== ENHANCED LABEL STYLES ==== */
+.label {
+  display: block;
+  font-weight: 600;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  margin-bottom: 3px;
+  opacity: 0.9;
+}
+
+.info {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.icon-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.icon-label i {
+  font-size: 1.1rem;
+  color: #6a0dad; /* violet accent */
+}
+
+/* ==== CARD READABILITY ==== */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+  padding: 30px 35px;
+  border-radius: 18px;
+  width: 350px;
+  margin: 25px auto;
+  text-align: center;
+}
+
+/* ==== IMPROVE PHOTO LABEL VISIBILITY ==== */
+.photo {
+  display: block;
+  width: 130px;
+  height: 130px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 12px rgba(0,0,0,0.3);
+  margin: 10px auto;
+  background-color: #fff;
+}
+
+/* ==== SUCCESS BADGE ==== */
+.status {
+  font-size: 1rem;
+  color: #0f9d58;
+  background: rgba(232, 255, 240, 0.95);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+

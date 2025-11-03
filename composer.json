@@ -1,0 +1,6 @@
+{
+    "require": {
+        "endroid/qr-code": "*",
+        "phpmailer/phpmailer": "*"
+    }
+}

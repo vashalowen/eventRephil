@@ -1,0 +1,142 @@
+/* ==== GLOBAL PAGE STYLE ==== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 214, 120, 0.4) 0%,
+    rgba(180, 80, 180, 0.9) 35%,
+    rgba(100, 45, 140, 1) 65%,
+    rgba(40, 20, 70, 1) 100%
+  );
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ==== SNOW ==== */
+@keyframes snow {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+.snowflake {
+  position: fixed;
+  top: -10px;
+  font-size: 1.2em;
+  color: white;
+  opacity: 0.9;
+  animation: snow 10s linear infinite;
+}
+.snowflake:nth-child(odd) { animation-duration: 12s; }
+.snowflake:nth-child(even) { animation-duration: 8s; }
+
+/* ==== LOGIN CARD ==== */
+.login-container {
+  width: 380px;
+  padding: 40px 35px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../images/kverse.png') center 40% / cover no-repeat;
+  opacity: 0.25;
+  filter: brightness(1.1) blur(2px);
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.login-container img.logo {
+  width: 110px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.login-container h1 {
+  margin: 10px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+.login-container p.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+/* ==== FORM ==== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+input[type="email"],
+input[type="password"] {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  background: rgba(255,255,255,0.9);
+  color: #111;
+  transition: box-shadow 0.3s;
+}
+input:focus {
+  box-shadow: 0 0 6px rgba(160, 90, 255, 0.8);
+}
+
+button {
+  background: linear-gradient(90deg, #6a0dad, #b34ad9);
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+button:hover {
+  background: linear-gradient(90deg, #7e12e8, #c45df0);
+  transform: scale(1.03);
+}
+
+/* ==== FOOTER ==== */
+.footer-note {
+  margin-top: 25px;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  color: #fff;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 480px) {
+  .login-container {
+    width: 85%;
+    padding: 30px 25px;
+  }
+  h1 { font-size: 1.2rem; }
+  input, button { font-size: 0.9rem; }
+}

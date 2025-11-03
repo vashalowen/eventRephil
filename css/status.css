@@ -1,0 +1,135 @@
+/* status.css */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Sacramento&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #ffe6e6, #ffffff);
+    color: #333;
+}
+
+.status-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 2.8rem;
+    color: #c62828; /* festive red */
+    margin-bottom: 30px;
+}
+
+.status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.status-form input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.status-form input:focus {
+    border-color: #2e7d32; /* festive green */
+    outline: none;
+    box-shadow: 0 0 10px rgba(46, 125, 50, 0.3);
+}
+
+.status-form span {
+    margin: 5px 0;
+    font-weight: 500;
+    color: #555;
+}
+
+.status-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #c62828, #2e7d32);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.status-form button:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.result-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.result-card.status-success h2 {
+    color: #2e7d32; /* green */
+}
+
+.result-card.status-error h2 {
+    color: #c62828; /* red */
+}
+
+.result-card p {
+    font-size: 1rem;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.result-card .qr-code {
+    max-width: 180px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.result-card a {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    font-weight: 500;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #c62828, #2e7d32);
+    transition: all 0.3s ease;
+}
+
+.result-card a:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .status-container {
+        margin: 20px;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .status-form input, .status-form button {
+        font-size: 0.95rem;
+    }
+
+    .result-card {
+        padding: 20px 15px;
+    }
+}
